@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .bg-abhyudaya-hero {
+    background: radial-gradient(circle at 86% 18%, rgba(241, 90, 36, 0.24) 0%, transparent 44%),
+      radial-gradient(circle at 12% 82%, rgba(29, 106, 229, 0.34) 0%, transparent 50%),
+      linear-gradient(155deg, #0D1933 0%, #162B4E 58%, #1A3668 100%);
+  }
+
+  .bg-abhyudaya-nasha-mukti {
+    background: radial-gradient(circle at 84% 72%, rgba(247, 166, 28, 0.3) 0%, rgba(241, 90, 36, 0.14) 30%, transparent 60%),
+      radial-gradient(circle at 12% 22%, rgba(29, 106, 229, 0.16) 0%, transparent 46%),
+      linear-gradient(180deg, #091124 0%, #121D3D 46%, #241C3A 82%, #291E3C 100%);
+  }
+
+  .bg-abhyudaya-ribbon {
+    background: linear-gradient(115deg, #F7A61C 0%, #F15A24 46%, #1D6AE5 100%);
+  }
+
+  .bg-parchment {
+    background: linear-gradient(180deg, #FFFDF9 0%, #FAF4E8 100%);
+  }
+}
+
+.font-devanagari {
+  font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.text-abhyudaya-gradient {
+  background-image: linear-gradient(95deg, #FCD34D 0%, #FB923C 50%, #60A5FA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.5s ease-out both;
+}
+
+#abhyudaya-qr-reader {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+}
+
+#abhyudaya-qr-reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+  display: block !important;
+}
+
+#abhyudaya-qr-reader #qr-shaded-region {
+  display: none !important;
+}
+
+@keyframes scanSweep {
+
+  0%,
+  100% {
+    transform: translateY(8px);
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: translateY(188px);
+    opacity: 1;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-fade-up,
+  .animate-scan-sweep {
+    animation: none !important;
+  }
+
+  .transition-all,
+  .transition {
+    transition-duration: 0.01ms !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+}
