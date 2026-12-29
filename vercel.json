@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://abhiyudaya-backened.onrender.com/api/$1"
+      "destination": "https://abhyudya-servers.onrender.com/api/$1"
     },
     {
       "source": "/(.*)",
