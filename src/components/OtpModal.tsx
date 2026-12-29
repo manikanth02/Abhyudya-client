@@ -62,7 +62,9 @@ export function OtpModal({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div className="text-sm text-slate-600">
-            We sent a 6-digit verification code to{' '}
+            {devOtpHint
+              ? 'Use the 6-digit verification code below for '
+              : 'We sent a 6-digit verification code to '}
             <span className="font-bold text-navy-900 break-all">{email}</span>.
             <button
               type="button"
@@ -74,9 +76,11 @@ export function OtpModal({
           </div>
 
           {devOtpHint && (
-            <div className="rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs text-amber-900">
-              <strong>Verification OTP:</strong>{' '}
-              <span className="font-mono font-bold tracking-widest text-sm">
+            <div className="rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs text-amber-900 flex items-center justify-between gap-2">
+              <span>
+                <strong>Verification OTP:</strong>
+              </span>
+              <span className="font-mono font-extrabold tracking-widest text-base select-all">
                 {devOtpHint}
               </span>
             </div>
@@ -114,7 +118,11 @@ export function OtpModal({
           </button>
 
           <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
-            <span>Didn&apos;t receive it? Check spam folder.</span>
+            <span>
+              {devOtpHint
+                ? 'Copy the code above to verify.'
+                : 'Didn\u2019t receive it? Check spam folder.'}
+            </span>
             <button
               type="button"
               disabled={cooldown > 0 || loading}
