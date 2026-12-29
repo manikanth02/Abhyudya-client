@@ -75,7 +75,7 @@ export function OtpModal({
 
           {devOtpHint && (
             <div className="rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs text-amber-900">
-              <strong>Dev Mode OTP:</strong>{' '}
+              <strong>Verification OTP:</strong>{' '}
               <span className="font-mono font-bold tracking-widest text-sm">
                 {devOtpHint}
               </span>
