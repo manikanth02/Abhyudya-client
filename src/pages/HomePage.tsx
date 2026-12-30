@@ -8,7 +8,6 @@ import {
   Leaf,
   MapPin,
   Music,
-  QrCode,
   Sparkles,
   Ticket,
   Users,
@@ -21,6 +20,8 @@ import { Navbar } from '../components/Navbar';
 import { Reveal } from '../components/Reveal';
 import { GitaWisdomCard } from '../components/sankalp/GitaWisdomCard';
 import { SankalpCard } from '../components/sankalp/SankalpCard';
+import prabhupadaHeroPortrait from '../assets/srila-prabhupada.jpg';
+import prabhupadaHeroPortraitSm from '../assets/srila-prabhupada-640.jpg';
 import { useAuth } from '../context/AuthContext';
 import { HOME_GITA_WISDOM, SANKALPS } from '../data/sankalps';
 import { captureInviteFromUrl } from '../lib/invite';
@@ -71,143 +72,258 @@ export function HomePage({ defaultOpenRegister = false }: { defaultOpenRegister?
       {/* Navigation */}
       <Navbar onOpenAuth={openModal} />
 
-      {/* SECTION 1 — HERO: THE FIRST IMPRESSION */}
-      <section className="bg-abhyudaya-hero text-white relative overflow-hidden">
-        {/* Ambient Sunlight Glow & Curved Horizon Arc transitioning into Section 2 */}
+      {/* SECTION 1 — HERO: INTRODUCING ABHYUDAYA */}
+      <section className="text-white relative z-20 lg:min-h-[550px] xl:min-h-[610px] flex items-center">
+        {/* Curved-Bottom Clipped Hero Backdrop + Full Seated Srila Prabhupada Portrait */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -bottom-24 h-72 bg-[radial-gradient(ellipse_at_bottom,rgba(247,166,28,0.28)_0%,rgba(241,90,36,0.14)_42%,transparent_72%)]"
-        />
+          className="pointer-events-none absolute inset-0 bg-abhyudaya-hero overflow-hidden"
+          style={{ clipPath: 'url(#heroHorizonClip)' }}
+        >
+          {/* Desktop Full Seated Portrait Frame — Soft Organic Feathering With Zero Rectangular Edges */}
+          <div className="hidden lg:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[1600px]">
+            <div
+              className="absolute bottom-[1.5%] xl:bottom-[2%] right-0 h-[96%] xl:h-[97%] max-w-[58%] aspect-[7/6]"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.06) 8%, rgba(0,0,0,0.38) 20%, rgba(0,0,0,0.82) 33%, #000000 46%, #000000 80%, rgba(0,0,0,0.62) 91%, rgba(0,0,0,0.18) 97%, transparent 100%)',
+                maskImage:
+                  'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.06) 8%, rgba(0,0,0,0.38) 20%, rgba(0,0,0,0.82) 33%, #000000 46%, #000000 80%, rgba(0,0,0,0.62) 91%, rgba(0,0,0,0.18) 97%, transparent 100%)',
+              }}
+            >
+              <div
+                className="w-full h-full relative"
+                style={{
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 54% 48% at 52% 50%, #000000 58%, rgba(0,0,0,0.88) 76%, rgba(0,0,0,0.52) 89%, rgba(0,0,0,0.16) 96%, transparent 100%)',
+                  maskImage:
+                    'radial-gradient(ellipse 54% 48% at 52% 50%, #000000 58%, rgba(0,0,0,0.88) 76%, rgba(0,0,0,0.52) 89%, rgba(0,0,0,0.16) 96%, transparent 100%)',
+                }}
+              >
+                <img
+                  src={prabhupadaHeroPortrait}
+                  alt=""
+                  width={1200}
+                  height={1030}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="w-full h-full object-contain object-bottom select-none"
+                />
+                {/* Atmospheric Twilight Navy & Warm Golden Edge Tint Merging Portrait With Hero Sky */}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 56% 52% at 52% 50%, transparent 48%, rgba(247, 166, 28, 0.14) 68%, rgba(14, 32, 82, 0.72) 86%, #0B1B46 100%)',
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Gentle Warm Golden Atmospheric Mist Rising Behind the Horizon Crest */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%]"
+            style={{
+              background:
+                'radial-gradient(ellipse 54% 68% at 56% 96%, rgba(253, 214, 110, 0.28) 0%, rgba(247, 166, 28, 0.16) 32%, rgba(241, 90, 36, 0.05) 56%, transparent 78%)',
+            }}
+          />
+        </div>
+
+        {/* Silky, Eye-Gentle Golden Sunrise Flare Resting Smoothly on the Curved Horizon */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%] z-30 flex items-end justify-center"
+        >
+          <div
+            className="relative w-full h-full"
+            style={{
+              background:
+                'radial-gradient(ellipse 34% 48% at 54% 83%, rgba(253, 214, 102, 0.26) 0%, rgba(247, 166, 28, 0.12) 42%, transparent 74%)',
+            }}
+          >
+            {/* Outer Soft Amber Sunrise Halo */}
+            <div
+              className="absolute left-[54%] bottom-[13%] -translate-x-1/2 w-[260px] sm:w-[340px] h-[56px] sm:h-[68px] rounded-full blur-xl"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(253, 224, 132, 0.44) 0%, rgba(247, 166, 28, 0.18) 48%, transparent 78%)',
+              }}
+            />
+            {/* Delicate Warm Ivory-Gold Pinpoint Sun Glint Along Curve */}
+            <div
+              className="absolute left-[54%] bottom-[16%] -translate-x-1/2 w-[78px] sm:w-[104px] h-[14px] sm:h-[18px] rounded-full blur-[5px]"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(255, 249, 222, 0.84) 0%, rgba(253, 214, 91, 0.36) 52%, transparent 82%)',
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Crisp Curved Champagne-Gold Horizon Line Overlay (Exact Coordinate Match with clipPath) */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 1440 110"
+          viewBox="0 0 1000 1000"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-12 sm:h-16 lg:h-20"
+          className="pointer-events-none absolute inset-0 w-full h-full z-30"
         >
           <defs>
+            <clipPath id="heroHorizonClip" clipPathUnits="objectBoundingBox">
+              <path d="M 0,0 L 1,0 L 1,0.992 Q 0.5,0.885 0,0.995 Z" />
+            </clipPath>
+            <linearGradient id="heroHorizonOuterGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(59,130,246,0)" />
+              <stop offset="20%" stopColor="rgba(247,166,28,0.14)" />
+              <stop offset="54%" stopColor="rgba(253,224,132,0.42)" />
+              <stop offset="82%" stopColor="rgba(247,166,28,0.16)" />
+              <stop offset="100%" stopColor="rgba(241,90,36,0)" />
+            </linearGradient>
             <linearGradient id="heroHorizonLine" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="rgba(29,106,229,0)" />
-              <stop offset="28%" stopColor="rgba(247,166,28,0.55)" />
-              <stop offset="50%" stopColor="rgba(252,211,77,0.92)" />
-              <stop offset="72%" stopColor="rgba(241,90,36,0.55)" />
-              <stop offset="100%" stopColor="rgba(29,106,229,0)" />
+              <stop offset="0%" stopColor="rgba(96,165,250,0.1)" />
+              <stop offset="22%" stopColor="rgba(247,166,28,0.5)" />
+              <stop offset="54%" stopColor="rgba(255,248,214,0.94)" />
+              <stop offset="82%" stopColor="rgba(247,166,28,0.54)" />
+              <stop offset="100%" stopColor="rgba(241,90,36,0.12)" />
             </linearGradient>
           </defs>
           <path
-            d="M0,96 Q720,6 1440,96"
+            d="M0,995 Q500,885 1000,992"
             fill="none"
-            stroke="url(#heroHorizonLine)"
-            strokeWidth="2.2"
+            stroke="url(#heroHorizonOuterGlow)"
+            strokeWidth="5"
+            vectorEffect="non-scaling-stroke"
           />
           <path
-            d="M0,102 Q720,16 1440,102 L1440,110 L0,110 Z"
-            fill="#091124"
+            d="M0,995 Q500,885 1000,992"
+            fill="none"
+            stroke="url(#heroHorizonLine)"
+            strokeWidth="1.6"
+            vectorEffect="non-scaling-stroke"
           />
         </svg>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 relative z-10 animate-fade-up">
-          <div className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-7">
-            {/* Custom Rising Dawn Mark + Presenter Identity */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-20 sm:pt-8 sm:pb-24 lg:py-16 xl:py-20 relative z-40 animate-fade-up">
+          {/* Mobile & Tablet Blended Portrait (Shows Complete Seated Posture & Flowers) */}
+          <div className="lg:hidden mb-4 relative">
+            <div
+              className="relative w-full max-w-[380px] sm:max-w-[460px] mx-auto aspect-[7/6] overflow-hidden"
+              style={{
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 54% 48% at 50% 50%, #000000 58%, rgba(0,0,0,0.88) 76%, rgba(0,0,0,0.5) 89%, rgba(0,0,0,0.15) 96%, transparent 100%)',
+                maskImage:
+                  'radial-gradient(ellipse 54% 48% at 50% 50%, #000000 58%, rgba(0,0,0,0.88) 76%, rgba(0,0,0,0.5) 89%, rgba(0,0,0,0.15) 96%, transparent 100%)',
+              }}
+            >
+              <img
+                src={prabhupadaHeroPortraitSm}
+                srcSet={`${prabhupadaHeroPortraitSm} 640w, ${prabhupadaHeroPortrait} 1200w`}
+                sizes="(max-width: 640px) 380px, 460px"
+                alt="His Divine Grace A. C. Bhaktivedanta Swami Srila Prabhupada"
+                width={1200}
+                height={1030}
+                decoding="async"
+                fetchPriority="high"
+                className="w-full h-full object-contain object-center select-none"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 56% 52% at 50% 50%, transparent 50%, rgba(247, 166, 28, 0.12) 70%, rgba(14, 32, 82, 0.72) 87%, #0B1B46 100%)',
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Left Editorial Content */}
+          <div className="lg:max-w-[50%] space-y-3.5 sm:space-y-4 text-center lg:text-left">
+            {/* Small Identity Label */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-amber-200/95">
+                <span className="hidden sm:inline-block w-7 h-px bg-gradient-to-r from-transparent to-amber-300/80" />
                 <svg
-                  viewBox="0 0 28 28"
-                  className="w-4 h-4 shrink-0"
+                  viewBox="0 0 24 16"
+                  className="w-5 h-3.5 text-amber-300 shrink-0"
                   aria-hidden="true"
                 >
-                  <defs>
-                    <linearGradient id="dawnMarkGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#F15A24" />
-                      <stop offset="100%" stopColor="#FCD34D" />
-                    </linearGradient>
-                  </defs>
                   <path
-                    d="M4 21h20M7.5 17a6.5 6.5 0 0 1 13 0M14 4v4M6.5 8.5l2.8 2.8M21.5 8.5l-2.8 2.8"
+                    d="M12 1.5C10.5 5 10.5 9 12 13C13.5 9 13.5 5 12 1.5ZM12 13C9 10.5 5.5 8.5 2.5 9C5 12 8.5 13.5 12 13ZM12 13C15 10.5 18.5 8.5 21.5 9C19 12 15.5 13.5 12 13Z"
                     fill="none"
-                    stroke="url(#dawnMarkGrad)"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinejoin="round"
                   />
                 </svg>
-                <span className="text-[11px] sm:text-xs font-extrabold tracking-wider uppercase text-amber-200">
-                  ISKCON Navi Mumbai • IIYC
-                </span>
-                <span className="text-white/30">|</span>
-                <span className="text-[11px] sm:text-xs font-extrabold tracking-wider uppercase text-white">
-                  Nasha Mukti Movement
-                </span>
+                <span>AN INITIATIVE OF ISKCON</span>
+                <span className="hidden sm:inline-block w-7 h-px bg-gradient-to-l from-transparent to-amber-300/80" />
               </div>
 
               {inviteCode && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-amber-300/40 text-amber-200 text-xs font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-amber-300/40 text-amber-200 text-[11px] font-bold">
+                  <CheckCircle2 className="w-3 h-3 text-amber-400" />
                   Invite: {inviteCode}
                 </span>
               )}
             </div>
 
-            {/* Main Approved Headline & Concise Impact Copy */}
-            <div className="space-y-4">
-              <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-black leading-[1.08] tracking-tight uppercase">
-                <span className="block text-white">Break Free From the Habits</span>
-                <span className="block text-abhyudaya-gradient mt-1">
-                  Quietly Controlling You.
-                </span>
+            {/* Main Heading + Supporting Line */}
+            <div className="space-y-2">
+              <h1 className="text-[2rem] sm:text-5xl lg:text-[3.35rem] font-black leading-[1.03] tracking-tight uppercase drop-shadow-sm">
+                <span className="block text-white">WE ARE</span>
+                <span className="block text-abhyudaya-gold mt-0.5">ABHYUDAYA.</span>
               </h1>
 
-              <p className="text-base sm:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed font-medium">
-                Your life is meant for more than the habits holding you back.
+              <p className="font-editorial italic text-xl sm:text-2xl lg:text-[1.65rem] font-semibold text-amber-200 leading-snug">
+                Inspired by the vision of Srila Prabhupada.
               </p>
             </div>
 
-            {/* Compact Transformation Shift Strip */}
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-              <span className="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-slate-200 backdrop-blur-sm">
-                Distraction <span className="text-amber-300 mx-1">→</span> Discipline
-              </span>
-              <span className="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-slate-200 backdrop-blur-sm">
-                Escape <span className="text-amber-300 mx-1">→</span> Purpose
-              </span>
-              <span className="px-3.5 py-1.5 rounded-xl bg-saffron-500/20 border border-saffron-400/50 text-xs font-extrabold text-amber-200 shadow-sm backdrop-blur-sm">
-                Nasha <span className="text-white mx-1">→</span> Mukti
-              </span>
+            {/* Concise Purpose Description */}
+            <p className="text-sm sm:text-base text-slate-100 max-w-md mx-auto lg:mx-0 leading-relaxed lg:border-l-2 lg:border-saffron-400/90 lg:pl-4">
+              An annual youth initiative to help young people overcome harmful habits, discover their potential and live with purpose.
+            </p>
+
+            {/* Painted Golden Identity Ribbon */}
+            <div className="pt-0.5">
+              <div
+                className="inline-block max-w-full px-6 py-1.5 text-navy-950 font-editorial italic font-bold text-sm sm:text-base lg:text-[1.05rem]"
+                style={{
+                  background:
+                    'linear-gradient(90deg, rgba(253,230,138,0.12) 0%, rgba(253,224,132,0.95) 8%, rgba(247,180,62,0.92) 86%, rgba(247,166,28,0.15) 100%)',
+                  WebkitMaskImage:
+                    'linear-gradient(90deg, transparent 0%, #000 5%, #000 94%, transparent 100%)',
+                  maskImage:
+                    'linear-gradient(90deg, transparent 0%, #000 5%, #000 94%, transparent 100%)',
+                }}
+              >
+                For the Youth. By the Youth. For a Better Future.
+              </div>
             </div>
 
-            {/* Consistent 2-Action CTA Row */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-1 max-w-md sm:max-w-none mx-auto">
+            {/* Standardized 2-Action CTA Row */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1 max-w-sm sm:max-w-none mx-auto lg:mx-0">
               <button
                 type="button"
                 onClick={() => openModal('register')}
-                className="w-full sm:w-auto min-h-[52px] px-6 sm:px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-abhyudaya-cta shadow-xl shadow-orange-600/30 hover:scale-[1.01] active:scale-[0.99] transition inline-flex items-center justify-center gap-2.5"
+                className="w-full sm:w-auto min-h-[48px] sm:min-h-[50px] px-6 sm:px-7 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-abhyudaya-cta shadow-xl shadow-orange-600/30 hover:brightness-105 active:scale-[0.99] transition inline-flex items-center justify-center gap-2.5"
               >
-                <span>Register Now – Free Pass</span>
+                <span>Register Free</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
+
               <button
                 type="button"
-                onClick={() => (user ? goToWorkspace() : openModal('login'))}
-                className="w-full sm:w-auto min-h-[52px] px-6 sm:px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-white/10 border border-white/25 hover:bg-white/[0.16] active:scale-[0.99] transition inline-flex items-center justify-center gap-2.5 backdrop-blur-sm"
+                onClick={() =>
+                  document.getElementById('nasha-mukti')?.scrollIntoView({ behavior: 'smooth' })
+                }
+                className="w-full sm:w-auto min-h-[48px] sm:min-h-[50px] px-6 sm:px-7 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-white/10 border border-white/25 hover:bg-white/[0.16] active:scale-[0.99] transition inline-flex items-center justify-center gap-2.5 backdrop-blur-sm"
               >
-                <QrCode className="w-4 h-4 text-amber-300 shrink-0" />
-                <span>{user ? 'Open My Dashboard' : 'Already Registered? Login'}</span>
+                <span>Discover Abhyudaya</span>
+                <ArrowRight className="w-4 h-4 text-amber-300 shrink-0" />
               </button>
-            </div>
-
-            {/* Compact Event Date, Venue & Free Entry Strip */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm text-[11px] sm:text-xs font-semibold text-slate-100">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                Sat, 6 Feb 2027 • 3:00 PM Onwards
-              </span>
-              <span className="hidden sm:inline text-white/30">•</span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-saffron-400 shrink-0" />
-                CIDCO Ground, Kharghar, Navi Mumbai
-              </span>
-              <span className="hidden sm:inline text-white/30">•</span>
-              <span className="font-extrabold text-emerald-300 uppercase tracking-wider">
-                Free Entry
-              </span>
             </div>
           </div>
         </div>
