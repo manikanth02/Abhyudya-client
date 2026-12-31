@@ -12,6 +12,8 @@ import { AuthModal, type AuthModalMode } from '../components/AuthModal';
 import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
 import { CourseCard } from '../components/matchless-gifts/CourseCard';
+import { ParticipantShell } from '../components/participant/ParticipantShell';
+import { useAuth } from '../context/AuthContext';
 import { getPublishedCourses } from '../data/matchlessGifts';
 
 const WHY_PILLARS = [
@@ -48,6 +50,8 @@ const WHY_PILLARS = [
 ];
 
 export function MatchlessGiftsPage() {
+  const { user, pass } = useAuth();
+  const isParticipantLoggedIn = Boolean(user && user.role === 'DEVOTEE' && pass);
   const courses = getPublishedCourses();
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<AuthModalMode>('register');
@@ -65,13 +69,19 @@ export function MatchlessGiftsPage() {
     document.getElementById('matchless-courses')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  return (
-    <div className="min-h-screen flex flex-col bg-cream-50 text-navy-900 overflow-x-hidden">
-      <Navbar onOpenAuth={openAuth} />
-
+  const pageBody = (
+    <div className={isParticipantLoggedIn ? 'space-y-12 animate-fade-up' : ''}>
       {/* SECTION A – HERO */}
-      <section className="bg-abhyudaya-hero text-white relative overflow-hidden">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center space-y-6 relative z-10 animate-fade-up">
+      <section
+        className={`bg-abhyudaya-hero text-white relative overflow-hidden ${
+          isParticipantLoggedIn ? 'rounded-3xl shadow-xl' : ''
+        }`}
+      >
+        <div
+          className={`max-w-5xl mx-auto px-4 sm:px-6 ${
+            isParticipantLoggedIn ? 'py-12 sm:py-16' : 'py-16 sm:py-24'
+          } text-center space-y-6 relative z-10 animate-fade-up`}
+        >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-extrabold uppercase tracking-[0.16em] text-amber-300">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Matchless Gifts • Curated Spiritual Wisdom</span>
@@ -105,7 +115,13 @@ export function MatchlessGiftsPage() {
 
       <main className="flex-1">
         {/* SECTION B – WHY MATCHLESS GIFTS? */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
+        <section
+          className={
+            isParticipantLoggedIn
+              ? 'pb-12 space-y-8'
+              : 'max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10'
+          }
+        >
           <div className="rounded-3xl bg-parchment border border-amber-200/80 p-6 sm:p-10 shadow-sm space-y-4 text-center">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-saffron-600">
               Why Matchless Gifts?
@@ -142,7 +158,11 @@ export function MatchlessGiftsPage() {
         {/* SECTION C – EXPLORE COURSES */}
         <section
           id="matchless-courses"
-          className="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 space-y-8"
+          className={
+            isParticipantLoggedIn
+              ? 'pb-12 space-y-8'
+              : 'max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 space-y-8'
+          }
         >
           <div className="text-center space-y-2 max-w-2xl mx-auto">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-saffron-600">
@@ -164,7 +184,11 @@ export function MatchlessGiftsPage() {
         </section>
 
         {/* SECTION D – CLOSING MESSAGE */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20">
+        <section
+          className={
+            isParticipantLoggedIn ? 'pb-4' : 'max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20'
+          }
+        >
           <div className="rounded-3xl bg-abhyudaya-navy text-white p-8 sm:p-12 text-center space-y-4 shadow-xl">
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold">
               Wisdom That Transforms the Way You Live.
@@ -185,7 +209,17 @@ export function MatchlessGiftsPage() {
           </div>
         </section>
       </main>
+    </div>
+  );
 
+  if (isParticipantLoggedIn) {
+    return <ParticipantShell>{pageBody}</ParticipantShell>;
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-cream-50 text-navy-900 overflow-x-hidden">
+      <Navbar onOpenAuth={openAuth} />
+      {pageBody}
       <Footer onOpenAuth={openAuth} />
       <AuthModal open={authOpen} initialMode={authMode} onClose={() => setAuthOpen(false)} />
     </div>

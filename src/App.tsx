@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { GitaProgressProvider } from './context/GitaProgressContext';
 import { captureInviteFromUrl } from './lib/invite';
 import { HomePage } from './pages/HomePage';
 import { PassPage } from './pages/PassPage';
@@ -28,6 +29,16 @@ const MatchlessGiftsCoursePage = lazy(() =>
     default: m.MatchlessGiftsCoursePage,
   }))
 );
+const BhagavadGitaLandingPage = lazy(() =>
+  import('./pages/BhagavadGitaLandingPage').then((m) => ({
+    default: m.BhagavadGitaLandingPage,
+  }))
+);
+const BhagavadGitaChapterPage = lazy(() =>
+  import('./pages/BhagavadGitaChapterPage').then((m) => ({
+    default: m.BhagavadGitaChapterPage,
+  }))
+);
 
 function Loader() {
   return (
@@ -48,33 +59,40 @@ function ReferralCaptureEffect() {
 export function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <ReferralCaptureEffect />
-        <Suspense fallback={<Loader />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/register" element={<HomePage defaultOpenRegister />} />
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/impact" element={<MyImpactPage />} />
-            <Route path="/sankalps" element={<SankalpSelectionPage />} />
-            <Route path="/sankalps/:slug" element={<SankalpDetailPage />} />
-            <Route path="/matchless-gifts" element={<MatchlessGiftsPage />} />
-            <Route path="/matchless-gifts/:courseSlug" element={<MatchlessGiftsCoursePage />} />
-            <Route
-              path="/matchless-gifts/:courseSlug/*"
-              element={<Navigate to="/matchless-gifts" replace />}
-            />
-            <Route path="/pass" element={<PassPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/volunteer-register" element={<VolunteerRegisterPage />} />
-            <Route path="/register-sevak" element={<VolunteerRegisterPage />} />
-            <Route path="/seva" element={<SevaWorkspace />} />
-            <Route path="/admin" element={<AdminConsole />} />
-            <Route path="/admin/ambassadors" element={<AdminConsole initialTab="AMBASSADORS" />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
+      <GitaProgressProvider>
+        <BrowserRouter>
+          <ReferralCaptureEffect />
+          <Suspense fallback={<Loader />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/register" element={<HomePage defaultOpenRegister />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/impact" element={<MyImpactPage />} />
+              <Route path="/sankalps" element={<SankalpSelectionPage />} />
+              <Route path="/sankalps/:slug" element={<SankalpDetailPage />} />
+              <Route path="/matchless-gifts" element={<MatchlessGiftsPage />} />
+              <Route path="/matchless-gifts/:courseSlug" element={<MatchlessGiftsCoursePage />} />
+              <Route
+                path="/matchless-gifts/:courseSlug/*"
+                element={<Navigate to="/matchless-gifts" replace />}
+              />
+              <Route path="/bhagavad-gita" element={<BhagavadGitaLandingPage />} />
+              <Route
+                path="/bhagavad-gita/chapter/:chapterNumber"
+                element={<BhagavadGitaChapterPage />}
+              />
+              <Route path="/pass" element={<PassPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/volunteer-register" element={<VolunteerRegisterPage />} />
+              <Route path="/register-sevak" element={<VolunteerRegisterPage />} />
+              <Route path="/seva" element={<SevaWorkspace />} />
+              <Route path="/admin" element={<AdminConsole />} />
+              <Route path="/admin/ambassadors" element={<AdminConsole initialTab="AMBASSADORS" />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </GitaProgressProvider>
     </AuthProvider>
   );
 }

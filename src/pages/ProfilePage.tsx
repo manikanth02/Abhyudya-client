@@ -10,6 +10,7 @@ import {
   getDistrictsForState,
 } from '../data/indiaLocations';
 import { ParticipantShell } from '../components/participant/ParticipantShell';
+import { DashboardGitaCard } from '../components/bhagavad-gita/DashboardGitaCard';
 import { SearchableSelect } from '../components/SearchableSelect';
 import type { EntryPass, User } from '../types';
 
@@ -160,6 +161,9 @@ export function ProfilePage() {
             {activeSankalp ? 'View' : 'Choose →'}
           </Link>
         </section>
+
+        {/* Personal Bhagavad Gita Journey Progress */}
+        <DashboardGitaCard compact />
 
         {/* Edit Profile Form */}
         <section className="rounded-3xl bg-white border border-slate-200 p-5 sm:p-7 shadow-sm space-y-4">

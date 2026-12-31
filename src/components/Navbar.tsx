@@ -58,6 +58,14 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
       },
     },
     {
+      label: 'Bhagavad Gita',
+      active: location.pathname.startsWith('/bhagavad-gita'),
+      action: () => {
+        setMobileOpen(false);
+        navigate('/bhagavad-gita');
+      },
+    },
+    {
       label: 'About Abhyudaya',
       active: false,
       action: () => handleSectionLink('#about-abhyudaya'),

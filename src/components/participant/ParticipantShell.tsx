@@ -1,4 +1,4 @@
-import { Compass, Home, LogOut, QrCode, Share2, User as UserIcon } from 'lucide-react';
+import { BookOpen, Compass, Gift, Home, LogOut, QrCode, Share2, User as UserIcon } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { BrandLogo } from '../BrandLogo';
@@ -16,6 +16,8 @@ export function ParticipantShell({ children }: ParticipantShellProps) {
     { label: 'Home', mobileLabel: 'Home', to: '/dashboard', icon: Home },
     { label: 'Sankalps', mobileLabel: 'Sankalps', to: '/sankalps', icon: Compass },
     { label: 'My Impact', mobileLabel: 'Impact', to: '/impact', icon: Share2 },
+    { label: 'Matchless Gifts', mobileLabel: 'Gifts', to: '/matchless-gifts', icon: Gift },
+    { label: 'Bhagavad Gita', mobileLabel: 'Gita', to: '/bhagavad-gita', icon: BookOpen },
     { label: 'My Pass', mobileLabel: 'Pass', to: '/pass', icon: QrCode },
     { label: 'Profile', mobileLabel: 'Profile', to: '/profile', icon: UserIcon },
   ];
@@ -23,6 +25,18 @@ export function ParticipantShell({ children }: ParticipantShellProps) {
   const isActive = (path: string) => {
     if (path === '/sankalps') {
       return location.pathname === '/sankalps' || location.pathname.startsWith('/sankalps/');
+    }
+    if (path === '/matchless-gifts') {
+      return (
+        location.pathname === '/matchless-gifts' ||
+        location.pathname.startsWith('/matchless-gifts/')
+      );
+    }
+    if (path === '/bhagavad-gita') {
+      return (
+        location.pathname === '/bhagavad-gita' ||
+        location.pathname.startsWith('/bhagavad-gita/')
+      );
     }
     return location.pathname === path;
   };
@@ -37,20 +51,20 @@ export function ParticipantShell({ children }: ParticipantShellProps) {
           </Link>
 
           {/* Desktop Compact Top Navigation */}
-          <nav className="hidden md:flex items-center gap-1.5">
+          <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => {
               const active = isActive(item.to);
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                  className={`px-2.5 xl:px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition ${
                     active
                       ? 'bg-abhyudaya-cta text-white shadow'
                       : 'text-slate-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  <item.icon className="w-3.5 h-3.5" />
+                  <item.icon className="w-3.5 h-3.5 shrink-0" />
                   {item.label}
                 </Link>
               );
@@ -86,17 +100,17 @@ export function ParticipantShell({ children }: ParticipantShellProps) {
       </header>
 
       {/* Main Scrollable Content (Padded for fixed mobile bottom nav) */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 pt-5 pb-24 md:pb-12">
+      <main className="flex-1 w-full max-w-5xl mx-auto px-4 pt-5 pb-24 lg:pb-12">
         {children}
       </main>
 
-      {/* Fixed Bottom Navigation on Mobile */}
+      {/* Fixed Bottom Navigation on Mobile & Tablet */}
       <nav
         aria-label="Participant navigation"
-        className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-[0_-4px_20px_rgba(19,35,71,0.08)]"
+        className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-[0_-4px_20px_rgba(19,35,71,0.08)]"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="grid grid-cols-5 h-16 max-w-md mx-auto">
+        <div className="grid grid-cols-7 h-16 max-w-xl mx-auto">
           {navItems.map((item) => {
             const active = isActive(item.to);
             return (
@@ -108,10 +122,10 @@ export function ParticipantShell({ children }: ParticipantShellProps) {
                 }`}
               >
                 {active && (
-                  <span className="absolute top-0 w-9 h-0.5 rounded-full bg-abhyudaya-cta" />
+                  <span className="absolute top-0 w-7 h-0.5 rounded-full bg-abhyudaya-cta" />
                 )}
-                <item.icon className={`w-5 h-5 ${active ? 'stroke-[2.5]' : 'stroke-[1.9]'}`} />
-                <span className={`text-[10px] ${active ? 'font-extrabold' : 'font-semibold'}`}>
+                <item.icon className={`w-4 h-4 sm:w-5 sm:h-5 ${active ? 'stroke-[2.5]' : 'stroke-[1.9]'}`} />
+                <span className={`text-[9.5px] sm:text-[10px] leading-none ${active ? 'font-extrabold' : 'font-semibold'}`}>
                   {item.mobileLabel}
                 </span>
               </Link>

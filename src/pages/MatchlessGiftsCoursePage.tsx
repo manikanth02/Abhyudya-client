@@ -15,10 +15,14 @@ import { AuthModal, type AuthModalMode } from '../components/AuthModal';
 import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
 import { CourseIcon } from '../components/matchless-gifts/CourseIcon';
+import { ParticipantShell } from '../components/participant/ParticipantShell';
+import { useAuth } from '../context/AuthContext';
 import { getCourseBySlug, getPublishedCourses } from '../data/matchlessGifts';
 
 export function MatchlessGiftsCoursePage() {
   const { courseSlug } = useParams<{ courseSlug: string }>();
+  const { user, pass } = useAuth();
+  const isParticipantLoggedIn = Boolean(user && user.role === 'DEVOTEE' && pass);
   const course = courseSlug ? getCourseBySlug(courseSlug) : undefined;
   const allCourses = getPublishedCourses();
 
@@ -35,21 +39,27 @@ export function MatchlessGiftsCoursePage() {
   };
 
   if (!course) {
+    const notFoundContent = (
+      <main className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <h1 className="text-2xl font-extrabold text-navy-900">Course Not Found</h1>
+        <p className="text-sm text-slate-600">
+          Browse all curated Matchless Gifts courses to find what you are looking for.
+        </p>
+        <Link
+          to="/matchless-gifts"
+          className="px-6 py-3 rounded-xl font-bold text-white bg-abhyudaya-cta shadow"
+        >
+          Back to Matchless Gifts →
+        </Link>
+      </main>
+    );
+    if (isParticipantLoggedIn) {
+      return <ParticipantShell>{notFoundContent}</ParticipantShell>;
+    }
     return (
       <div className="min-h-screen flex flex-col bg-cream-50">
         <Navbar onOpenAuth={openAuth} />
-        <main className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
-          <h1 className="text-2xl font-extrabold text-navy-900">Course Not Found</h1>
-          <p className="text-sm text-slate-600">
-            Browse all curated Matchless Gifts courses to find what you are looking for.
-          </p>
-          <Link
-            to="/matchless-gifts"
-            className="px-6 py-3 rounded-xl font-bold text-white bg-abhyudaya-cta shadow"
-          >
-            Back to Matchless Gifts →
-          </Link>
-        </main>
+        {notFoundContent}
         <Footer onOpenAuth={openAuth} />
       </div>
     );
@@ -62,13 +72,21 @@ export function MatchlessGiftsCoursePage() {
       ? allCourses[currentIdx + 1]
       : null;
 
-  return (
-    <div className="min-h-screen flex flex-col bg-cream-50 text-navy-900 overflow-x-hidden">
-      <Navbar onOpenAuth={openAuth} />
-
+  const courseBody = (
+    <div className={isParticipantLoggedIn ? 'space-y-8 animate-fade-up' : ''}>
       {/* A. COURSE INTRODUCTION HERO */}
-      <section className="bg-abhyudaya-hero text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-5">
+      <section
+        className={`bg-abhyudaya-hero text-white ${
+          isParticipantLoggedIn ? 'rounded-3xl shadow-xl overflow-hidden' : ''
+        }`}
+      >
+        <div
+          className={
+            isParticipantLoggedIn
+              ? 'px-5 sm:px-8 py-8 sm:py-12 space-y-5'
+              : 'max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-5'
+          }
+        >
           <Link
             to="/matchless-gifts"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-200 hover:text-amber-300 transition"
@@ -106,7 +124,13 @@ export function MatchlessGiftsCoursePage() {
         </div>
       </section>
 
-      <main className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-12 space-y-10">
+      <main
+        className={
+          isParticipantLoggedIn
+            ? 'flex-1 w-full space-y-8'
+            : 'flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-12 space-y-10'
+        }
+      >
         {course.disclaimer && (
           <div className="rounded-2xl bg-blue-50 border border-blue-200 p-4 flex items-start gap-3 text-xs sm:text-sm text-navy-900">
             <AlertCircle className="w-5 h-5 text-royal-600 shrink-0 mt-0.5" />
@@ -252,7 +276,17 @@ export function MatchlessGiftsCoursePage() {
           )}
         </nav>
       </main>
+    </div>
+  );
 
+  if (isParticipantLoggedIn) {
+    return <ParticipantShell>{courseBody}</ParticipantShell>;
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-cream-50 text-navy-900 overflow-x-hidden">
+      <Navbar onOpenAuth={openAuth} />
+      {courseBody}
       <Footer onOpenAuth={openAuth} />
       <AuthModal open={authOpen} initialMode={authMode} onClose={() => setAuthOpen(false)} />
     </div>
