@@ -79,10 +79,10 @@ export function NashaMuktiSection({
         />
       </svg>
 
-      {/* Crisp Subtle Edge Transition into Cream Section Without Washing Out Buttons */}
+      {/* Crisp Subtle Edge Transition into Unified Warm Cream Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 sm:h-10 bg-gradient-to-b from-transparent to-[#FAF7F2]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-10 sm:h-12 bg-gradient-to-b from-transparent to-[#FBF6EA]"
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-20 relative z-10">
@@ -162,7 +162,7 @@ export function NashaMuktiSection({
             <button
               type="button"
               onClick={onJoinMovement}
-              className="w-full sm:w-auto min-h-[50px] sm:min-h-[52px] px-6 sm:px-7 py-3 rounded-2xl font-extrabold text-sm sm:text-base bg-[#FAF8F2] text-navy-950 hover:bg-white shadow-lg active:scale-[0.99] transition inline-flex items-center justify-center gap-2.5"
+              className="w-full sm:w-auto min-h-[50px] sm:min-h-[52px] px-6 sm:px-7 py-3 rounded-2xl font-extrabold text-sm sm:text-base bg-[#FBF6EA] text-navy-950 hover:bg-white shadow-lg active:scale-[0.99] transition inline-flex items-center justify-center gap-2.5"
             >
               <span>
                 {isLoggedIn ? 'View Movement Membership' : 'Join the Movement'}

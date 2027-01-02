@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { GitaProgressProvider } from './context/GitaProgressContext';
+import { PwaInstallPrompt } from './components/PwaInstallPrompt';
 import { captureInviteFromUrl } from './lib/invite';
 import { HomePage } from './pages/HomePage';
 import { PassPage } from './pages/PassPage';
@@ -27,6 +28,16 @@ const MatchlessGiftsPage = lazy(() =>
 const MatchlessGiftsCoursePage = lazy(() =>
   import('./pages/MatchlessGiftsCoursePage').then((m) => ({
     default: m.MatchlessGiftsCoursePage,
+  }))
+);
+const AboutAbhyudayaPage = lazy(() =>
+  import('./pages/AboutAbhyudayaPage').then((m) => ({
+    default: m.AboutAbhyudayaPage,
+  }))
+);
+const EventInfoPage = lazy(() =>
+  import('./pages/EventInfoPage').then((m) => ({
+    default: m.EventInfoPage,
   }))
 );
 const BhagavadGitaLandingPage = lazy(() =>
@@ -62,9 +73,13 @@ export function App() {
       <GitaProgressProvider>
         <BrowserRouter>
           <ReferralCaptureEffect />
+          <PwaInstallPrompt />
           <Suspense fallback={<Loader />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutAbhyudayaPage />} />
+              <Route path="/about-abhyudaya" element={<Navigate to="/about" replace />} />
+              <Route path="/event-info" element={<EventInfoPage />} />
               <Route path="/register" element={<HomePage defaultOpenRegister />} />
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/impact" element={<MyImpactPage />} />

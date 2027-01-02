@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -52 220 204">
+  <defs>
+    <linearGradient id="abhyudayaFaviconGrad" x1="0%" y1="45%" x2="100%" y2="55%">
+      <stop offset="0%" stop-color="#F7A61C" />
+      <stop offset="38%" stop-color="#F15A24" />
+      <stop offset="72%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D6AE5" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M28,22 C54,4 95,24 128,16 C162,7 192,4 205,26 C218,48 200,82 162,86 C125,90 105,74 72,82 C36,90 8,74 8,50 C8,34 16,30 28,22 Z"
+    fill="url(#abhyudayaFaviconGrad)"
+  />
+  <circle cx="18" cy="78" r="6.5" fill="#F7A61C" />
+  <ellipse cx="164" cy="10" rx="8" ry="4.5" transform="rotate(-18 164 10)" fill="#1D6AE5" />
+  <text
+    x="108"
+    y="53"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-size="30"
+    font-weight="800"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"
+    letter-spacing="-0.5"
+  >
+    abhyuday
+  </text>
+  <path
+    d="M44,64 Q98,55 135,64 T192,31"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M185,31 L194,29 L192,38"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

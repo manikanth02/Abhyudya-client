@@ -12,7 +12,7 @@ export function SankalpCard({ sankalp, compact = false }: SankalpCardProps) {
   return (
     <Link
       to={`/sankalps/${sankalp.slug}`}
-      className="group flex flex-col justify-between rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 active:scale-[0.99] transition-all duration-300 overflow-hidden"
+      className="group flex flex-col justify-between rounded-3xl bg-white border border-[#14264B]/[0.08] shadow-sm hover:shadow-xl hover:-translate-y-1 active:scale-[0.99] transition-all duration-300 overflow-hidden"
     >
       <div>
         {/* Distinct Chapter Top Accent */}
@@ -41,11 +41,11 @@ export function SankalpCard({ sankalp, compact = false }: SankalpCardProps) {
           <h3 className="text-lg font-extrabold text-navy-900 group-hover:text-saffron-600 transition-colors leading-snug">
             {sankalp.englishTitle}
           </h3>
-          <p className="font-devanagari text-xs font-semibold text-slate-500 mt-0.5">
+          <p className="font-devanagari text-xs font-semibold text-[#5F626B] mt-0.5">
             {sankalp.hindiTitle}
           </p>
 
-          <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+          <p className="text-sm text-[#5F626B] mt-3 leading-relaxed">
             {sankalp.shortDescription}
           </p>
         </div>

@@ -48,6 +48,11 @@ export function Footer({ onOpenAuth }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link to="/about" className="hover:text-amber-300 transition">
+                  About Abhyudaya
+                </Link>
+              </li>
+              <li>
                 <Link to="/sankalps/nasha-mukti" className="hover:text-amber-300 transition font-bold text-amber-200">
                   Nasha Mukti Sankalp
                 </Link>
@@ -67,13 +72,9 @@ export function Footer({ onOpenAuth }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => jumpTo('#event-info')}
-                  className="hover:text-amber-300 transition"
-                >
+                <Link to="/event-info" className="hover:text-amber-300 transition">
                   Event Information
-                </button>
+                </Link>
               </li>
               <li>
                 <button

@@ -2,12 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --abhyudaya-bg-page: #FBF6EA;
+  --abhyudaya-bg-card: #FFFFFF;
+  --abhyudaya-text-primary: #14264B;
+  --abhyudaya-text-secondary: #5F626B;
+  --abhyudaya-accent: #F28A18;
+  --abhyudaya-border-subtle: rgba(20, 38, 75, 0.08);
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+@layer components {
+  .abhyudaya-eyebrow {
+    @apply text-xs font-extrabold uppercase tracking-[0.18em] text-[#F28A18];
+  }
+
+  .abhyudaya-heading {
+    @apply text-2xl sm:text-4xl font-extrabold text-[#14264B] tracking-tight leading-[1.15];
+  }
+
+  .abhyudaya-subtitle {
+    @apply text-sm sm:text-base text-[#5F626B] leading-relaxed;
+  }
+
+  .abhyudaya-card {
+    @apply rounded-3xl bg-white border border-[#14264B]/[0.08] shadow-sm;
+  }
+}
+
 @layer utilities {
   .bg-abhyudaya-hero {
-    background: radial-gradient(ellipse 52% 44% at 58% 96%, rgba(253, 218, 120, 0.28) 0%, rgba(247, 166, 28, 0.2) 30%, rgba(241, 90, 36, 0.08) 54%, transparent 78%),
-      radial-gradient(circle at 76% 50%, rgba(247, 166, 28, 0.2) 0%, transparent 56%),
-      radial-gradient(circle at 12% 72%, rgba(56, 76, 158, 0.38) 0%, transparent 56%),
-      linear-gradient(155deg, #09173B 0%, #102558 50%, #1A2B5E 82%, #1D2148 100%);
+    background: radial-gradient(ellipse 52% 40% at 54% 96%, rgba(253, 218, 120, 0.26) 0%, rgba(247, 166, 28, 0.18) 28%, rgba(241, 90, 36, 0.07) 52%, transparent 76%),
+      radial-gradient(circle at 86% 36%, rgba(247, 146, 36, 0.34) 0%, rgba(232, 90, 42, 0.2) 34%, rgba(128, 42, 68, 0.14) 58%, transparent 78%),
+      radial-gradient(ellipse 48% 68% at 50% 56%, rgba(55, 48, 128, 0.38) 0%, rgba(30, 58, 138, 0.18) 48%, transparent 76%),
+      radial-gradient(circle at 12% 70%, rgba(29, 78, 216, 0.28) 0%, transparent 56%),
+      linear-gradient(108deg, #071330 0%, #0D1E4D 34%, #1A2354 62%, #331F44 84%, #4A2438 100%);
   }
 
   .bg-abhyudaya-nasha-mukti {
@@ -102,10 +134,27 @@
   animation: scanSweep 2.4s ease-in-out infinite;
 }
 
+@keyframes speakerFadeIn {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-speaker-fade {
+  animation: speakerFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .animate-fade-up,
-  .animate-scan-sweep {
+  .animate-scan-sweep,
+  .animate-speaker-fade {
     animation: none !important;
   }
 
@@ -137,4 +186,13 @@
   body {
     background: #ffffff !important;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

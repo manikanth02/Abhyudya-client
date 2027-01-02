@@ -3,27 +3,26 @@ import {
   ArrowRight,
   Calendar,
   CheckCircle2,
-  Compass,
-  Heart,
-  Leaf,
   MapPin,
-  Music,
   Sparkles,
   Ticket,
-  Users,
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AuthModal, type AuthModalMode } from '../components/AuthModal';
 import { Footer } from '../components/Footer';
+import { InspirationSection } from '../components/InspirationSection';
 import { NashaMuktiSection } from '../components/NashaMuktiSection';
 import { Navbar } from '../components/Navbar';
 import { Reveal } from '../components/Reveal';
-import { GitaWisdomCard } from '../components/sankalp/GitaWisdomCard';
+import { SpeakersShowcaseSection } from '../components/SpeakersShowcaseSection';
+import { SponsorsCarouselSection } from '../components/SponsorsCarouselSection';
+import { WhyAbhyudayaSection } from '../components/WhyAbhyudayaSection';
+// Preserved for temporarily commented-out "Timeless Wisdom for Modern Youth" section
+// import { GitaWisdomCard } from '../components/sankalp/GitaWisdomCard';
 import { SankalpCard } from '../components/sankalp/SankalpCard';
-import prabhupadaHeroPortrait from '../assets/srila-prabhupada.jpg';
-import prabhupadaHeroPortraitSm from '../assets/srila-prabhupada-640.jpg';
 import { useAuth } from '../context/AuthContext';
-import { HOME_GITA_WISDOM, SANKALPS } from '../data/sankalps';
+import { SANKALPS } from '../data/sankalps';
+// import { HOME_GITA_WISDOM } from '../data/sankalps';
 import { captureInviteFromUrl } from '../lib/invite';
 
 export function HomePage({ defaultOpenRegister = false }: { defaultOpenRegister?: boolean } = {}) {
@@ -68,65 +67,24 @@ export function HomePage({ defaultOpenRegister = false }: { defaultOpenRegister?
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream-50 text-navy-900 overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-cream-50 text-navy-900 overflow-x-clip">
       {/* Navigation */}
       <Navbar onOpenAuth={openModal} />
 
       {/* SECTION 1 — HERO: INTRODUCING ABHYUDAYA */}
-      <section className="text-white relative z-20 lg:min-h-[550px] xl:min-h-[610px] flex items-center">
-        {/* Curved-Bottom Clipped Hero Backdrop + Full Seated Srila Prabhupada Portrait */}
+      <section className="text-white relative z-20 lg:min-h-[550px] xl:min-h-[600px] flex items-center">
+        {/* Continuous Single-Canvas Hero Backdrop Clipped Cleanly Along Horizon Curve */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-abhyudaya-hero overflow-hidden"
           style={{ clipPath: 'url(#heroHorizonClip)' }}
         >
-          {/* Desktop Full Seated Portrait Frame — Soft Organic Feathering With Zero Rectangular Edges */}
-          <div className="hidden lg:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[1600px]">
-            <div
-              className="absolute bottom-[1.5%] xl:bottom-[2%] right-0 h-[96%] xl:h-[97%] max-w-[58%] aspect-[7/6]"
-              style={{
-                WebkitMaskImage:
-                  'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.06) 8%, rgba(0,0,0,0.38) 20%, rgba(0,0,0,0.82) 33%, #000000 46%, #000000 80%, rgba(0,0,0,0.62) 91%, rgba(0,0,0,0.18) 97%, transparent 100%)',
-                maskImage:
-                  'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.06) 8%, rgba(0,0,0,0.38) 20%, rgba(0,0,0,0.82) 33%, #000000 46%, #000000 80%, rgba(0,0,0,0.62) 91%, rgba(0,0,0,0.18) 97%, transparent 100%)',
-              }}
-            >
-              <div
-                className="w-full h-full relative"
-                style={{
-                  WebkitMaskImage:
-                    'radial-gradient(ellipse 54% 48% at 52% 50%, #000000 58%, rgba(0,0,0,0.88) 76%, rgba(0,0,0,0.52) 89%, rgba(0,0,0,0.16) 96%, transparent 100%)',
-                  maskImage:
-                    'radial-gradient(ellipse 54% 48% at 52% 50%, #000000 58%, rgba(0,0,0,0.88) 76%, rgba(0,0,0,0.52) 89%, rgba(0,0,0,0.16) 96%, transparent 100%)',
-                }}
-              >
-                <img
-                  src={prabhupadaHeroPortrait}
-                  alt=""
-                  width={1200}
-                  height={1030}
-                  decoding="async"
-                  fetchPriority="high"
-                  className="w-full h-full object-contain object-bottom select-none"
-                />
-                {/* Atmospheric Twilight Navy & Warm Golden Edge Tint Merging Portrait With Hero Sky */}
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      'radial-gradient(ellipse 56% 52% at 52% 50%, transparent 48%, rgba(247, 166, 28, 0.14) 68%, rgba(14, 32, 82, 0.72) 86%, #0B1B46 100%)',
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Gentle Warm Golden Atmospheric Mist Rising Behind the Horizon Crest */}
+          {/* Subtle Warm Golden Mist Rising Behind Horizon Crest Across Full Canvas */}
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%]"
             style={{
               background:
-                'radial-gradient(ellipse 54% 68% at 56% 96%, rgba(253, 214, 110, 0.28) 0%, rgba(247, 166, 28, 0.16) 32%, rgba(241, 90, 36, 0.05) 56%, transparent 78%)',
+                'radial-gradient(ellipse 56% 68% at 55% 96%, rgba(253, 214, 110, 0.26) 0%, rgba(247, 166, 28, 0.15) 32%, rgba(241, 90, 36, 0.05) 56%, transparent 78%)',
             }}
           />
         </div>
@@ -204,42 +162,43 @@ export function HomePage({ defaultOpenRegister = false }: { defaultOpenRegister?
           />
         </svg>
 
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-20 sm:pt-8 sm:pb-24 lg:py-16 xl:py-20 relative z-40 animate-fade-up">
-          {/* Mobile & Tablet Blended Portrait (Shows Complete Seated Posture & Flowers) */}
-          <div className="lg:hidden mb-4 relative">
-            <div
-              className="relative w-full max-w-[380px] sm:max-w-[460px] mx-auto aspect-[7/6] overflow-hidden"
-              style={{
-                WebkitMaskImage:
-                  'radial-gradient(ellipse 54% 48% at 50% 50%, #000000 58%, rgba(0,0,0,0.88) 76%, rgba(0,0,0,0.5) 89%, rgba(0,0,0,0.15) 96%, transparent 100%)',
-                maskImage:
-                  'radial-gradient(ellipse 54% 48% at 50% 50%, #000000 58%, rgba(0,0,0,0.88) 76%, rgba(0,0,0,0.5) 89%, rgba(0,0,0,0.15) 96%, transparent 100%)',
-              }}
-            >
-              <img
-                src={prabhupadaHeroPortraitSm}
-                srcSet={`${prabhupadaHeroPortraitSm} 640w, ${prabhupadaHeroPortrait} 1200w`}
-                sizes="(max-width: 640px) 380px, 460px"
-                alt="His Divine Grace A. C. Bhaktivedanta Swami Srila Prabhupada"
-                width={1200}
-                height={1030}
-                decoding="async"
-                fetchPriority="high"
-                className="w-full h-full object-contain object-center select-none"
-              />
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-20 sm:pt-8 sm:pb-24 lg:py-12 xl:py-14 relative z-40 animate-fade-up">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-0">
+            {/* Unified Youth Artwork — Prominent Stacked Top on Mobile/Tablet, Seamless Right Half on Desktop */}
+            <div className="order-1 lg:order-2 w-full max-w-[360px] sm:max-w-[440px] lg:max-w-none lg:w-[57%] xl:w-[56%] lg:-ml-8 xl:-ml-10 mx-auto lg:mx-0 aspect-[720/582] pointer-events-none select-none relative z-10">
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
+                className="w-full h-full"
                 style={{
-                  background:
-                    'radial-gradient(ellipse 56% 52% at 50% 50%, transparent 50%, rgba(247, 166, 28, 0.12) 70%, rgba(14, 32, 82, 0.72) 87%, #0B1B46 100%)',
+                  WebkitMaskImage:
+                    'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.28) 9%, rgba(0,0,0,0.78) 18%, #000000 28%, #000000 88%, rgba(0,0,0,0.6) 96%, transparent 100%)',
+                  maskImage:
+                    'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.28) 9%, rgba(0,0,0,0.78) 18%, #000000 28%, #000000 88%, rgba(0,0,0,0.6) 96%, transparent 100%)',
                 }}
-              />
+              >
+                <div
+                  className="w-full h-full"
+                  style={{
+                    WebkitMaskImage:
+                      'linear-gradient(180deg, rgba(0,0,0,0.88) 0%, #000000 6%, #000000 83%, rgba(0,0,0,0.5) 93%, transparent 100%)',
+                    maskImage:
+                      'linear-gradient(180deg, rgba(0,0,0,0.88) 0%, #000000 6%, #000000 83%, rgba(0,0,0,0.5) 93%, transparent 100%)',
+                  }}
+                >
+                  <img
+                    src="/hero/youthImage.png"
+                    alt="Abhyudaya youth rising with vision, discipline, and timeless Gita wisdom"
+                    width={720}
+                    height={582}
+                    decoding="async"
+                    fetchPriority="high"
+                    className="w-full h-full object-contain object-center lg:object-bottom"
+                  />
+                </div>
+              </div>
             </div>
-          </div>
 
-          {/* Left Editorial Content */}
-          <div className="lg:max-w-[50%] space-y-3.5 sm:space-y-4 text-center lg:text-left">
+            {/* Left Editorial Content */}
+            <div className="order-2 lg:order-1 lg:w-[47%] xl:w-[46%] relative z-20 space-y-3.5 sm:space-y-4 text-center lg:text-left">
             {/* Small Identity Label */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
               <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-amber-200/95">
@@ -325,6 +284,7 @@ export function HomePage({ defaultOpenRegister = false }: { defaultOpenRegister?
                 <ArrowRight className="w-4 h-4 text-amber-300 shrink-0" />
               </button>
             </div>
+            </div>
           </div>
         </div>
       </section>
@@ -335,7 +295,10 @@ export function HomePage({ defaultOpenRegister = false }: { defaultOpenRegister?
         onJoinMovement={() => (user ? goToWorkspace() : openModal('register'))}
       />
 
-      {/* SECTION 3 — TIMELESS WISDOM FOR MODERN YOUTH */}
+      {/* SECTION 3 — INSPIRATION: SRILA PRABHUPADA */}
+      <InspirationSection />
+
+      {/* SECTION 4 — TIMELESS WISDOM FOR MODERN YOUTH (Temporarily commented out — preserved for future reuse)
       <section
         id="about-abhyudaya"
         className="w-full pt-12 pb-12 sm:pt-16 sm:pb-14"
@@ -369,22 +332,23 @@ export function HomePage({ defaultOpenRegister = false }: { defaultOpenRegister?
           </Reveal>
         </div>
       </section>
+      */}
 
-      {/* SECTION 4 — NINE SANKALPS (Everyday Supporting Commitments) */}
+      {/* SECTION 5 — NINE SANKALPS (Everyday Supporting Commitments) */}
       <section
         id="nine-sankalps"
-        className="w-full pt-10 pb-16 sm:pt-14 sm:pb-24"
+        className="w-full py-16 sm:py-20 bg-cream-50"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <Reveal>
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-2.5">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-royal-600">
+              <p className="abhyudaya-eyebrow">
                 Everyday Action • Nine Sankalps
               </p>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+              <h2 className="abhyudaya-heading">
                 Nine Sankalps. Practical Steps for Daily Life.
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="abhyudaya-subtitle">
                 Alongside our central Nasha Mukti mission, adopt one practical daily commitment to build discipline, compassion, and care for society.
               </p>
             </div>
@@ -400,138 +364,20 @@ export function HomePage({ defaultOpenRegister = false }: { defaultOpenRegister?
         </div>
       </section>
 
-      {/* SECTION 5 — WHY YOU SHOULDN'T MISS ABHYUDAYA (Editorial Bento Layout) */}
-      <section
-        id="event-info"
-        className="w-full pb-16 sm:pb-20 pt-4"
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-          <Reveal>
-            <div className="text-center max-w-2xl mx-auto space-y-2">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-saffron-600">
-                One Evening Together
-              </p>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
-                Why You Shouldn&apos;t Miss Abhyudaya
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600">
-                Experience what happens when thousands of young minds gather for clarity, joy, and purpose under one open sky.
-              </p>
-            </div>
-          </Reveal>
+      {/* SECTION 6 — VISIONARIES & SPIRITUAL LEADERS */}
+      <SpeakersShowcaseSection />
 
-          {/* Asymmetric Editorial Bento */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-            {/* 1. Inspiring Talks (Hero Bento Tile) */}
-            <Reveal className="md:col-span-7">
-              <div className="h-full rounded-3xl bg-abhyudaya-navy text-white p-6 sm:p-8 shadow-xl relative overflow-hidden flex flex-col justify-between min-h-[220px]">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-saffron-500/20 blur-2xl"
-                />
-                <div className="flex items-center justify-between gap-3 relative z-10">
-                  <div className="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-amber-300">
-                    <Sparkles className="w-5 h-5" />
-                  </div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">
-                    Clarity &amp; Courage
-                  </span>
-                </div>
-                <div className="pt-6 space-y-2 relative z-10">
-                  <h3 className="text-xl sm:text-2xl font-extrabold">Inspiring Talks</h3>
-                  <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-lg">
-                    Thought-provoking sessions speaking honestly to modern pressure, mind mastery, breaking free from habits, and living with real direction.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
+      {/* SECTION 7 — OUR SPONSORS */}
+      <SponsorsCarouselSection />
 
-            {/* 2. Devotional Kirtan */}
-            <Reveal delayMs={60} className="md:col-span-5">
-              <div className="h-full rounded-3xl bg-gradient-to-br from-[#F7A61C] via-[#F15A24] to-[#DC4715] text-white p-6 sm:p-8 shadow-xl flex flex-col justify-between min-h-[220px]">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-white">
-                    <Music className="w-5 h-5" />
-                  </div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
-                    A Higher Taste
-                  </span>
-                </div>
-                <div className="pt-6 space-y-2">
-                  <h3 className="text-xl sm:text-2xl font-extrabold">Devotional Kirtan</h3>
-                  <p className="text-sm text-white/95 leading-relaxed">
-                    Soul-stirring live mantra music where thousands of voices unite in authentic joy—no artificial escapes required.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
+      {/* SECTION 8 — WHY YOU SHOULDN'T MISS ABHYUDAYA (Image-First Experience Gallery) */}
+      <WhyAbhyudayaSection />
 
-            {/* 3. Youth Community */}
-            <Reveal delayMs={80} className="md:col-span-4">
-              <div className="h-full rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-3">
-                <div className="w-11 h-11 rounded-2xl bg-blue-50 text-royal-600 flex items-center justify-center">
-                  <Users className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-extrabold text-navy-900">Youth Community</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Connect with driven college students and young professionals building healthier, addiction-free lives across Navi Mumbai.
-                </p>
-              </div>
-            </Reveal>
-
-            {/* 4. Prasadam & Culture */}
-            <Reveal delayMs={120} className="md:col-span-4">
-              <div className="h-full rounded-3xl bg-parchment border border-amber-200/80 p-6 shadow-sm space-y-3">
-                <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                  <Leaf className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-extrabold text-navy-900">Prasadam &amp; Culture</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Experience sanctified festive prasadam and warm Indian hospitality shared generously with every guest.
-                </p>
-              </div>
-            </Reveal>
-
-            {/* 5. Cultural Performances */}
-            <Reveal delayMs={160} className="md:col-span-4">
-              <div className="h-full rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-3">
-                <div className="w-11 h-11 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center">
-                  <Compass className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-extrabold text-navy-900">Cultural Performances</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Expressive theatre, music, and creative storytelling bringing timeless Bhagavad-gita truths alive on stage.
-                </p>
-              </div>
-            </Reveal>
-
-            {/* 6. Spiritual Experience (Full-Width Anchor) */}
-            <Reveal delayMs={180} className="md:col-span-12">
-              <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-start sm:items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                    <Heart className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-lg sm:text-xl font-extrabold text-navy-900">
-                      Spiritual Experience &amp; Personal Sankalp
-                    </h3>
-                    <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
-                      Carry the evening forward—leave with practical Bhagavad-gita clarity, a supportive movement behind you, and a personal commitment that lasts beyond one night.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6 — EVENT INFORMATION AND CLOSING CTA */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24 w-full space-y-6">
+      {/* SECTION 9 — EVENT INFORMATION AND CLOSING CTA */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-16 sm:pb-20 w-full space-y-6">
         {/* Clear Event Information Strip */}
         <Reveal>
-          <div className="rounded-3xl bg-white border border-amber-200/90 p-5 sm:p-7 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center text-sm">
+          <div className="abhyudaya-card p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center text-sm">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-orange-50 text-saffron-600 flex items-center justify-center shrink-0">
                 <Calendar className="w-5 h-5" />

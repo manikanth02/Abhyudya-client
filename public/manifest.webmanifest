@@ -1,0 +1,62 @@
+{
+  "id": "/",
+  "name": "Abhyudaya 2027 — Naye Kal Ka Yuva Sankalp",
+  "short_name": "Abhyudaya",
+  "description": "Youth Transformation Festival by ISKCON Navi Mumbai / IIYC — Nasha Mukti Movement, Nine Sankalps, Bhagavad Gita Journey & QR Entry Pass.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF6EA",
+  "theme_color": "#14264B",
+  "categories": ["education", "lifestyle", "social"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "My Entry Pass",
+      "short_name": "My Pass",
+      "description": "Open your Abhyudaya 2027 QR Entry Pass",
+      "url": "/pass",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Nine Sankalps",
+      "short_name": "Sankalps",
+      "description": "Explore the Nine Sankalps & Nasha Mukti mission",
+      "url": "/#nine-sankalps",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Bhagavad Gita Journey",
+      "short_name": "Gita Journey",
+      "description": "Explore Bhagavad Gita chapters and lectures",
+      "url": "/bhagavad-gita",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -393,7 +393,7 @@ export function BhagavadGitaChapterPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream-50 text-navy-900 overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-cream-50 text-navy-900 overflow-x-clip">
       <Navbar onOpenAuth={openAuth} />
       {chapterBody}
       <Footer onOpenAuth={openAuth} />

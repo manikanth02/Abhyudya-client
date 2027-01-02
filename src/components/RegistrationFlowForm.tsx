@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { CheckCircle2, Eye, EyeOff } from 'lucide-react';
-import { apiFetch, ApiError } from '../lib/api';
+import { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
+import { apiFetch } from '../lib/api';
 import { captureInviteFromUrl, clearSavedInviteCode, getSavedInviteCode } from '../lib/invite';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -9,13 +9,14 @@ import {
   getDistrictsForState,
 } from '../data/indiaLocations';
 import type { EntryPass, User } from '../types';
-import { OtpModal } from './OtpModal';
 import { SearchableSelect } from './SearchableSelect';
 
 const STATE_UT_GROUPS = [
   { label: 'States (28)', options: INDIAN_STATES },
   { label: 'Union Territories (8)', options: INDIAN_UNION_TERRITORIES },
 ] as const;
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface RegistrationFlowFormProps {
   role: 'DEVOTEE' | 'SEVA_VOLUNTEER';
@@ -28,7 +29,6 @@ export function RegistrationFlowForm({ role, onSuccess }: RegistrationFlowFormPr
   const [step, setStep] = useState<1 | 2>(1);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [verifiedEmailToken, setVerifiedEmailToken] = useState('');
 
   const [mobile, setMobile] = useState('');
   const [gender, setGender] = useState<'Male' | 'Female' | 'Other'>('Male');
@@ -47,93 +47,26 @@ export function RegistrationFlowForm({ role, onSuccess }: RegistrationFlowFormPr
   // Explicitly unchecked by default — never silently record a personal pledge
   const [nashaMuktiPledge, setNashaMuktiPledge] = useState(false);
 
-  const [otpOpen, setOtpOpen] = useState(false);
-  const [otpTargetEmail, setOtpTargetEmail] = useState('');
-  const [otpCooldown, setOtpCooldown] = useState(0);
-  const [devOtpHint, setDevOtpHint] = useState<string | null>(null);
-  const [otpError, setOtpError] = useState<string | null>(null);
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (otpCooldown <= 0) return;
-    const t = setTimeout(() => setOtpCooldown((c) => Math.max(0, c - 1)), 1000);
-    return () => clearTimeout(t);
-  }, [otpCooldown]);
-
-  const sendOtp = async (targetEmail: string) => {
-    setError(null);
-    setOtpError(null);
-    setLoading(true);
-    try {
-      const res = await apiFetch<{ cooldownRemaining: number; devOtp?: string }>(
-        '/auth/send-otp',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            email: targetEmail.trim().toLowerCase(),
-            purpose: 'SIGNUP',
-          }),
-        }
-      );
-      setOtpTargetEmail(targetEmail.trim().toLowerCase());
-      setOtpCooldown(res.cooldownRemaining || 60);
-      setDevOtpHint(res.devOtp || null);
-      setOtpOpen(true);
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 429 && err.data.cooldownRemaining) {
-        setOtpTargetEmail(targetEmail.trim().toLowerCase());
-        setOtpCooldown(Number(err.data.cooldownRemaining));
-        setOtpOpen(true);
-      } else {
-        setError(err instanceof Error ? err.message : 'Unable to send OTP.');
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleStep1Submit = async (e: React.FormEvent) => {
+  const handleStep1Submit = (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
+
     if (fullName.trim().length < 2) {
       setError('Please enter your full name.');
       return;
     }
-    if (!email.includes('@')) {
+
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!EMAIL_REGEX.test(normalizedEmail)) {
       setError('Please enter a valid email address.');
       return;
     }
-    await sendOtp(email);
-  };
 
-  const handleVerifyOtp = async (otp: string) => {
-    setOtpError(null);
-    setLoading(true);
-    try {
-      const res = await apiFetch<{
-        alreadyRegistered?: boolean;
-        verifiedEmailToken?: string;
-        user?: User;
-        pass?: EntryPass | null;
-      }>('/auth/verify-otp', {
-        method: 'POST',
-        body: JSON.stringify({ email: otpTargetEmail, otp, purpose: 'SIGNUP' }),
-      });
-
-      setOtpOpen(false);
-      if (res.alreadyRegistered && res.user) {
-        setSession(res.user, res.pass || null);
-        onSuccess(res.user);
-        return;
-      }
-      setVerifiedEmailToken(res.verifiedEmailToken || '');
-      setStep(2);
-    } catch (err) {
-      setOtpError(err instanceof Error ? err.message : 'Invalid verification code.');
-    } finally {
-      setLoading(false);
-    }
+    setEmail(normalizedEmail);
+    setStep(2);
   };
 
   const handleStateChange = (nextState: string) => {
@@ -147,6 +80,11 @@ export function RegistrationFlowForm({ role, onSuccess }: RegistrationFlowFormPr
     e.preventDefault();
     setError(null);
 
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!EMAIL_REGEX.test(normalizedEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
     if (!stateName) {
       setError('Please select your State / Union Territory.');
       return;
@@ -184,9 +122,9 @@ export function RegistrationFlowForm({ role, onSuccess }: RegistrationFlowFormPr
       const res = await apiFetch<{ user: User; pass: EntryPass | null }>('/auth/register', {
         method: 'POST',
         body: JSON.stringify({
-          verifiedEmailToken,
+          email: normalizedEmail,
           role,
-          fullName,
+          fullName: fullName.trim(),
           mobile,
           gender,
           age: Number(age),
@@ -216,13 +154,22 @@ export function RegistrationFlowForm({ role, onSuccess }: RegistrationFlowFormPr
   return (
     <>
       <div className="flex items-center gap-2 mb-5 text-xs font-bold">
-        <span
-          className={`px-3 py-1 rounded-full ${
-            step === 1 ? 'bg-navy-900 text-white' : 'bg-emerald-100 text-emerald-800'
+        <button
+          type="button"
+          onClick={() => {
+            if (step === 2) {
+              setError(null);
+              setStep(1);
+            }
+          }}
+          className={`px-3 py-1 rounded-full transition ${
+            step === 1
+              ? 'bg-navy-900 text-white cursor-default'
+              : 'bg-slate-100 text-navy-900 hover:bg-slate-200'
           }`}
         >
-          {step === 1 ? '1. Verify Email' : '✓ Email Verified'}
-        </span>
+          1. Basic Information
+        </button>
         <div className="h-0.5 flex-1 bg-slate-200" />
         <span
           className={`px-3 py-1 rounded-full ${
@@ -268,29 +215,35 @@ export function RegistrationFlowForm({ role, onSuccess }: RegistrationFlowFormPr
 
           <button
             type="submit"
-            disabled={loading}
-            className="w-full py-3.5 rounded-xl font-bold text-white bg-abhyudaya-cta shadow-lg shadow-orange-500/25 hover:opacity-95 disabled:opacity-50 transition"
+            className="w-full py-3.5 rounded-xl font-bold text-white bg-abhyudaya-cta shadow-lg shadow-orange-500/25 hover:opacity-95 transition"
           >
-            {loading ? 'Sending OTP...' : 'Continue & Verify Email →'}
+            Continue &rarr;
           </button>
         </form>
       ) : (
         <form onSubmit={handleCompleteRegistration} className="space-y-3.5">
-          <div className="flex items-center justify-between rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2 text-xs">
-            <span className="flex items-center gap-1.5 font-semibold text-emerald-800">
-              <CheckCircle2 className="w-4 h-4" />
-              {email}
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setStep(1);
-                setVerifiedEmailToken('');
-              }}
-              className="font-bold text-emerald-700 underline"
-            >
-              Change
-            </button>
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-bold text-slate-700">Email Address *</label>
+              <button
+                type="button"
+                onClick={() => {
+                  setError(null);
+                  setStep(1);
+                }}
+                className="text-xs font-bold text-royal-600 hover:underline"
+              >
+                &larr; Edit Basic Info
+              </button>
+            </div>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-saffron-500 focus:outline-none text-sm bg-slate-50/70"
+            />
           </div>
 
           <div>
@@ -518,28 +471,10 @@ export function RegistrationFlowForm({ role, onSuccess }: RegistrationFlowFormPr
             disabled={loading}
             className="w-full py-3.5 rounded-xl font-bold text-white bg-abhyudaya-cta shadow-lg shadow-orange-500/25 hover:opacity-95 disabled:opacity-50 transition"
           >
-            {loading
-              ? 'Completing Registration...'
-              : role === 'SEVA_VOLUNTEER'
-              ? 'Submit Seva Volunteer Registration →'
-              : 'Complete Registration & Get Pass →'}
+            {loading ? 'Completing Registration...' : 'Complete Registration'}
           </button>
         </form>
       )}
-
-      <OtpModal
-        open={otpOpen}
-        email={otpTargetEmail}
-        title="Verify Your Email"
-        devOtpHint={devOtpHint}
-        cooldown={otpCooldown}
-        loading={loading}
-        error={otpError}
-        onVerify={handleVerifyOtp}
-        onResend={() => sendOtp(otpTargetEmail)}
-        onEditEmail={() => setOtpOpen(false)}
-        onClose={() => setOtpOpen(false)}
-      />
     </>
   );
 }
